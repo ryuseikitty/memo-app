@@ -29,6 +29,14 @@
             <button class="keep-btn" type="submit">保存</button>
         </p>
     </form>
+    <?php if (!empty($errors)): ?>
+        <ul class="error-list">
+            <?php foreach ($errors as $e): ?>
+                <li style="color:red;"><?php echo $e; ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
 
 </body>
 </html>

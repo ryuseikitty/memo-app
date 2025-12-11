@@ -17,5 +17,13 @@
         <button class="keep-btn" type="submit">保存</button>
         <a class= "delete" href="/memo">破棄</a>
     </form>
+    <?php if (!empty($errors)): ?>
+        <ul class="error-list">
+            <?php foreach ($errors as $e): ?>
+                <li style="color:red;"><?php echo $e; ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
 </body>
 </html>

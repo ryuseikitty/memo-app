@@ -1,0 +1,28 @@
+.form-wrapper {
+    width: 300px;
+    margin: 0 auto;   /* ← 横中央揃え */
+}
+.form{
+    margin: 0 auto; 
+}
+.login-btn {
+    margin-top: 20px;
+    text-decoration: none; 
+    border: 1px solid black;  
+    padding: 6px 14px;   
+    border-radius: 6px;  
+    color:#fff;    
+    display: inline-block; 
+    background-color: green;
+    display: block;
+    margin: 20px auto; /* 左右autoで中央配置 */
+    padding: 10px 20px;
+}
+
+.signup{
+    text-align: center;
+}
+.signup-link{
+    text-decoration: none;
+}
+

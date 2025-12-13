@@ -23,39 +23,72 @@
             <th>タイトル</th>
             <th>内容</th>
             <th>最終更新</th>
+            <th>削除</th>
         </tr>
-        <!-- Knockoutでデータバインディング -->
         <tbody data-bind="foreach: memos">
-            <tr data-bind="click: function(){ window.location = '/memo/view/' + id }" class="click-row">
+            <tr class="click-row"
+                data-bind="click: function(){ window.location = '/memo/view/' + id }">
+
                 <td data-bind="text: title"></td>
                 <td data-bind="text: memo"></td>
                 <td data-bind="text: updated_at"></td>
+
+                <td>
+                    <button
+                        data-bind="click: function(data, event) {
+                            event.stopPropagation();
+                            $parent.deleteMemo(data);
+                        }">
+                        削除
+                    </button>
+                </td>
+
             </tr>
         </tbody>
+
     </table>
 
-
     <script>
-        function Memo(data) {
-            this.id = data.id;
-            this.title = data.title;
-            this.memo = (data.memo || '').substring(0, 30) + '...';
-            this.updated_at = data.updated_at;
-        }
+    function Memo(data) {
+        this.id = data.id;
+        this.title = data.title;
+        this.memo = (data.memo || '').substring(0, 30) + '...';
+        this.updated_at = data.updated_at;
+    }
 
-        function ViewModel() {
-            var self = this;
-            self.memos = ko.observableArray([]);
+    function ViewModel() {
+        var self = this;
+        self.memos = ko.observableArray([]);
 
-            // PHPから渡されたJSONデータをViewModelにセット
-            var initialMemos = <?= json_encode($memos) ?>;
-            initialMemos.forEach(function(m) {
-                self.memos.push(new Memo(m));
+        var initialMemos = <?= json_encode($memos) ?>;
+        initialMemos.forEach(function(m) {
+            self.memos.push(new Memo(m));
+        });
+
+        self.deleteMemo = function(memo) {
+            if (!confirm('削除しますか？')) return;
+
+            fetch('/memo/delete/' + memo.id, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'fuel_csrf_token=<?= Security::fetch_token() ?>'
+            })
+            .then(function(res) {
+                if (res.ok) {
+                    self.memos.remove(memo);
+                } else {
+                    alert('削除に失敗しました');
+                }
             });
-        }
+        };
+    }
 
-        ko.applyBindings(new ViewModel());
+    ko.applyBindings(new ViewModel());
     </script>
+
+
 </body>
 </html>
 <script>
